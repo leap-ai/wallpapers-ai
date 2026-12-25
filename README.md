@@ -71,7 +71,7 @@ npm test           # run validation, token, spend-cap, redirect, and refund test
 
 ## History and credits
 
-Wallpapers AI was originally created in 2023 by Claudio Fuentes and Ibrahim Ahmed. That original 2023 code is preserved under the [`legacy-2023`](https://github.com/leap-ai/wallpapers-ai/tree/legacy-2023) git tag. This 2026 rewrite rebuilds the app cleanly on Next.js 15, Tailwind CSS 4, and [`@leap-ai/sdk`](https://github.com/leap-ai/leap-js).
+Wallpapers AI was originally created in 2023 by the Leap team and Ibrahim Ahmed. That original 2023 code is preserved under the [`legacy-2023`](https://github.com/leap-ai/wallpapers-ai/tree/legacy-2023) git tag. This 2026 rewrite rebuilds the app cleanly on Next.js 15, Tailwind CSS 4, and [`@leap-ai/sdk`](https://github.com/leap-ai/leap-js).
 
 ## Links
 
