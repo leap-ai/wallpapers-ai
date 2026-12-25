@@ -13,7 +13,7 @@
     "check": "npm run typecheck && npm test && npm run build"
   },
   "dependencies": {
-    "@leap-ai/sdk": "github:leap-ai/leap-js#v2.0.1",
+    "@leap-ai/sdk": "^2.0.3",
     "lucide-react": "^0.511.0",
     "next": "^15.5.4",
     "react": "^19.1.0",
