@@ -78,7 +78,7 @@ Wallpapers AI was originally created in 2023 by Claudio Fuentes and Ibrahim Ahme
 - [Leap TypeScript SDK (`@leap-ai/sdk`)](https://github.com/leap-ai/leap-js)
 - [Leap CLI (`@leap-ai/cli`)](https://github.com/leap-ai/cli) · [Homebrew tap](https://github.com/leap-ai/homebrew-tap)
 - [Leap Agent Skills (Claude Code, Codex, Cursor)](https://github.com/leap-ai/skills)
-- [Ambience (Chrome MV3 extension)](https://github.com/leap-ai/ambience)
+- [App Templates (Next.js studio starter)](https://github.com/leap-ai/app-templates) · [Ambience (Chrome MV3 extension)](https://github.com/leap-ai/ambience)
 - [Leap API quickstart](https://www.tryleap.ai/docs/quickstart?utm_source=github&utm_medium=referral&utm_campaign=wallpapers_ai&utm_content=readme_docs)
 - [All Leap GitHub examples](https://www.tryleap.ai/docs/examples/github?utm_source=github&utm_medium=referral&utm_campaign=wallpapers_ai&utm_content=readme_examples)
 - [Security policy](SECURITY.md) · [MIT License](LICENSE)
