@@ -1,36 +1,38 @@
-import HomePage from "@/components/HomePage/HomePage";
-import { WallpaperObject } from "@/components/HomePage/WallpaperCard";
-import { supabase } from "@/lib/supabase";
-import { Metadata } from "next";
+import { WallpaperStudio } from "@/components/WallpaperStudio";
+import { CURATED_WALLPAPERS } from "@/lib/gallery";
+import { getPublicModelPrices, hasServerApiKey } from "@/lib/leap-server";
+import { readSpendLimitConfig, validateDeploymentSpendGuard } from "@/lib/limits";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
-async function getData() {
-  const { data, error } = await supabase
-    .from("images")
-    .select("id, imageUrl, prompt")
-    .or("device.eq.desktop,device.is.null")
-    .order("id", { ascending: false });
-
-  if (error) {
-    // This will activate the closest `error.js` Error Boundary
-    throw new Error("Failed to fetch data");
-  }
-  return data as WallpaperObject[];
-}
-
-export const metadata = {
-  title: "Wallpapers by AI",
-  description:
-    "Discover stunning, AI-generated wallpapers refreshed every hour. Transform your screens with exclusive designs, powered by Leap.",
-} as Metadata;
-
-export default async function Home() {
-  const data = await getData();
+export default async function HomePage() {
+  const config = readSpendLimitConfig();
+  const keyConfigured = hasServerApiKey();
+  const deployGuard = validateDeploymentSpendGuard(config);
+  const prices = await getPublicModelPrices();
 
   return (
-    <main>
-      <HomePage wallpapers={data} />
-    </main>
+    <WallpaperStudio
+      curated={[...CURATED_WALLPAPERS]}
+      initialConfig={{
+        generationEnabled:
+          keyConfigured &&
+          deployGuard.ok &&
+          config.maxPerVisitorPerDay > 0 &&
+          config.maxDailySpendUsd > 0,
+        keyConfigured,
+        disabledReason: !keyConfigured
+          ? null
+          : !deployGuard.ok
+            ? deployGuard.reason ?? null
+            : config.maxPerVisitorPerDay <= 0 || config.maxDailySpendUsd <= 0
+              ? "Generation is turned off by the server spend cap."
+              : null,
+        requiresAccessToken: Boolean(config.accessToken),
+        maxPerVisitorPerDay: config.maxPerVisitorPerDay,
+        maxDailySpendUsd: config.maxDailySpendUsd,
+        prices,
+      }}
+    />
   );
 }
